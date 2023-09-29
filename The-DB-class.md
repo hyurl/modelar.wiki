@@ -2,29 +2,29 @@
 
 * [The DB Class](#The-DB-Class)
     * [Events](#Events)
-    * [db.command](#db_command)
-    * [db.sql](#db_sql)
-    * [db.bindings](#db_bindings)
-    * [db.insertId](#db_insertId)
-    * [db.affectedRows](#db_affectedRows)
-    * [db.dsn](#db_dsn)
-    * [db.config](#db_config)
-    * [db.data](#db_data)
-    * [db.constructor()](#db_constructor)
-    * [db.set()](#db_set)
-    * [db.on()](#db_on)
-    * [db.once()](#db_once)
-    * [db.emit()](#db_emit)
-    * [db.connect()](#db_connect)
-    * [db.use()](#db_use)
-    * [db.query()](#db_query)
-    * [db.transaction()](#db_transaction)
-    * [db.commit()](#db_commit)
-    * [db.rollback()](#db_rollback)
-    * [db.quote()](#db_quote)
-    * [db.backquote()](#db_backquote)
-    * [db.close()](#db_close)
-    * [db.release()](#db_release)
+    * [db.command](#dbcommand)
+    * [db.sql](#dbsql)
+    * [db.bindings](#dbbindings)
+    * [db.insertId](#dbinsertId)
+    * [db.affectedRows](#dbaffectedRows)
+    * [db.dsn](#dbdsn)
+    * [db.config](#dbconfig)
+    * [db.data](#dbdata)
+    * [db.constructor()](#dbconstructor)
+    * [db.set()](#dbset)
+    * [db.on()](#dbon)
+    * [db.once()](#dbonce)
+    * [db.emit()](#dbemit)
+    * [db.connect()](#dbconnect)
+    * [db.use()](#dbuse)
+    * [db.query()](#dbquery)
+    * [db.transaction()](#dbtransaction)
+    * [db.commit()](#dbcommit)
+    * [db.rollback()](#dbrollback)
+    * [db.quote()](#dbquote)
+    * [db.backquote()](#dbbackquote)
+    * [db.close()](#dbclose)
+    * [db.release()](#dbrelease)
     * [DB.init()](#DB_init)
     * [DB.setAdapter()](#DB_setAdapter)
     * [DB.on()](#DB_on)
@@ -41,12 +41,12 @@ resources and speeding up the program.
 
 ### Events
 
-- `query` Fired when [db.query()](#db_query) is called.
+- `query` Fired when [db.query()](#dbquery) is called.
 
 All the listeners bound to this event accept a parameter, which is the current
 DB instance.
 
-You can either use [DB.on()](#DB_on) or [db.on()](#db_on) to bind event 
+You can either use `DB.on()` or [db.on()](#dbon) to bind event 
 listeners to events, but be aware of the difference they act.
 
 ### db.command
@@ -124,8 +124,8 @@ var db = new DB("./modelar.db"); //This is the same as above.
 
 When a instance is created, the connection to the database is not yet 
 established. The connection will be established when you call 
-[db.connect()](#db_connect) or implicitly opened by calling 
-[db.query()](#db_query).
+[db.connect()](#dbconnect) or implicitly opened by calling 
+[db.query()](#dbquery).
 
 You don't need to worry that every time you instantiate a DB or its 
 subclasses like Query or Model, even subclasses of Model and so on, a new 
@@ -230,7 +230,7 @@ db.connect().then(db=>{
 ```
 
 Normally, you don't have to get connection by manually calling this method,
-when the [db.query()](#db_query) is called, the connection will be established
+when the [db.query()](#dbquery) is called, the connection will be established
 automatically.
 
 ### db.use()
@@ -571,7 +571,7 @@ DB.on("query", db => {
 ### Wrap DB in Express
 
 Node.js is a single-threaded program, when it comes to multi-clients server 
-programing, you cannot tell when and where the state of an static object is 
+programming, you cannot tell when and where the state of an static object is 
 in place, so you have to create an instance which has its own state instead.
 
 What I'm talking about is, a connection to the database must be unique for 
@@ -604,7 +604,7 @@ app.use((req, res, next) => {
 
 // Define a route to get a user by its UID.
 app.get("/user/:id", (req, res) => {
-    // Use the existing conneciton.
+    // Use the existing connection.
     User.use(req.db).get(req.params.id).then( user =>{
         // If user exists and has been fetched, this code block will run.
         res.json({
@@ -612,7 +612,7 @@ app.get("/user/:id", (req, res) => {
             data: user,
         });
     }).catch(err => {
-        // If user doesn't exist or other errors occured, this code block 
+        // If user doesn't exist or other errors occurred, this code block 
         // runs.
         res.json({
             success: false,
