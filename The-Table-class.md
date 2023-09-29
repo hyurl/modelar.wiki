@@ -1,20 +1,20 @@
 #### Table of Contents
 
 * [The Table Class](#The-Table-Class)
-    * [table.constructor()](#table_constructor)
-    * [table.addColumn()](#table_addColumn)
-    * [table.primary()](#table_primary)
-    * [table.autoIncrement()](#table_autoIncrement)
-    * [table.unique()](#table_unique)
-    * [table.default()](#table_default)
-    * [table.notNull()](#table_notNull)
-    * [table.unsigned()](#table_unsigned)
-    * [table.comment()](#table_comment)
-    * [table.foreignKey()](#table_foreignKey)
-    * [table.save()](#table_save)
-    * [table.getDDL()](#table_getDDL)
-    * [table.drop()](#table_drop)
-    * [Table.drop()](#Table_drop)
+    * [table.constructor()](#tableconstructor)
+    * [table.addColumn()](#tableaddColumn)
+    * [table.primary()](#tableprimary)
+    * [table.autoIncrement()](#tableautoIncrement)
+    * [table.unique()](#tableunique)
+    * [table.default()](#tabledefault)
+    * [table.notNull()](#tablenotNull)
+    * [table.unsigned()](#tableunsigned)
+    * [table.comment()](#tablecomment)
+    * [table.foreignKey()](#tableforeignKey)
+    * [table.save()](#tablesave)
+    * [table.getDDL()](#tablegetDDL)
+    * [table.drop()](#tabledrop)
+    * [Table.drop()](#tabledrop)
 
 ## The Table Class
 
@@ -283,7 +283,7 @@ table.save().then(table=>{
 - `getDDL(): string`
 
 This method is used to generate and get the DDL statement, but don't create 
-the table. If you called [table.save()](#table_save) to create the table, the 
+the table. If you called [table.save()](#tablesave) to create the table, the 
 DDL will be automatically stored in the `table.sql` property.
 
 ### table.drop()
